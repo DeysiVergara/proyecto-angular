@@ -1,0 +1,37 @@
+/* Estructura general */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Columna izquierda: el componente <app-menu> */
+app-menu {
+  display: block;
+  height: 100vh; /* toda la altura */
+  background: #006000;
+}
+
+/* Columna derecha */
+.main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+app-topbar {
+  flex-shrink: 0;
+}
+
+.page {
+  flex: 1;
+  overflow-y: hidden; /* scroll solo del contenido */
+  padding: 1rem;
+}

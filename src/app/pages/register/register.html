@@ -1,0 +1,70 @@
+<div class="register-container">
+  <div class="register-box wp-card">
+    <h2 class="wp-title">Añadir nuevo usuario</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onRegister()" class="wp-form">
+      <!-- Correo -->
+      <div class="wp-field">
+        <label for="email" class="wp-label"
+          >Correo electrónico <span class="req">(obligatorio)</span></label
+        >
+        <input id="email" type="email" class="wp-input" formControlName="email" />
+      </div>
+
+      <!-- Nombre -->
+      <div class="wp-field">
+        <label for="name" class="wp-label">Nombre</label>
+        <input id="name" type="text" class="wp-input" formControlName="name" />
+      </div>
+
+      <!-- Apellidos -->
+      <div class="wp-field">
+        <label for="lastName" class="wp-label">Apellidos</label>
+        <input id="lastName" type="text" class="wp-input" formControlName="lastName" />
+      </div>
+
+      <!-- Contraseña + generar + mostrar/ocultar + fuerza -->
+      <div class="wp-field">
+        <label class="wp-label">Contraseña</label>
+        <div class="pass-row">
+          <button type="button" class="wp-btn-secondary" (click)="generatePassword()">
+            Generar contraseña
+          </button>
+          <div class="pass-wrap">
+            <input
+              [type]="showPass ? 'text' : 'password'"
+              class="wp-input"
+              placeholder="********"
+              formControlName="password"
+              (input)="updateStrength()"
+            />
+            <!-- Medidor de fuerza -->
+            <div class="strength" [ngClass]="strength.level">
+              <div class="bar" [style.width.%]="strength.percent"></div>
+            </div>
+            <div class="strength-label" [ngClass]="strength.level">
+              {{ strength.label }}
+            </div>
+            <button type="button" class="show-btn" (click)="toggleShowPass()">
+              {{ showPass ? 'Ocultar' : 'Mostrar' }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perfil (roles) -->
+      <div class="wp-field">
+        <label for="role" class="wp-label">Perfil</label>
+        <select id="role" clas="swp-select" formControlName="role">
+          <option value="1">Administrador</option>
+          <option value="2">Usuario</option>
+        </select>
+      </div>
+
+      <!-- Botón principal -->
+      <div class="wp-actions">
+        <button type="submit" class="wp-btn-primary">Añadir nuevo usuario</button>
+      </div>
+    </form>
+  </div>
+</div>

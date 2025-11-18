@@ -1,37 +1,30 @@
 <aside class="menu">
-  <h2>Menú</h2>
-  <ul>
-    <li><b>INVENTARIO</b></li>
-    <li>Equipos de cómputo</li>
-    <li>Dispositivos y periféricos</li>
-    <li>Materiales y equipamiento</li>
-    <li>Herramientas</li>
-    <li><b>MANTENIMIENTO</b></li>
-    <li>Cronograma</li>
-    <li>Historial</li>
-    <li>Checklist</li>
-    <li><b>OPERACIONES</b></li>
-    <li>Control de préstamos</li>
-    <li>Gestión de incidentes</li>
-    <li>Programas instalados</li>
-    <li><b>INSUMOS</b></li>
-    <li>Inventario de consumibles</li>
-    <li>Control de existencias</li>
-    <li>Solicitudes de compra</li>
-    <li>Proveedores</li>
-    <li><b>ROBÓTICA</b></li>
-    <li>Kit de robótica</li>
-    <li>Componentes y partes</li>
-    <li>Proyectos en curso</li>
-    <li>Documentación técnica</li>
-    <li><b>REPORTES</b></li>
-    <li>Dashboard general</li>
-    <li>Estadísticas</li>
-    <li>Alertas y vencimientos</li>
-    <li><b>CONFIGURACIÓN</b></li>
-    <li>Usuarios y permisos</li>
-    <li>Categorías y clasificaciones</li>
-    <li>Backup del sistema</li>
-    <li>Personalización</li>
-  </ul>
+  <!-- Cabecera del menú -->
+  <div class="menu-main-header">
+    <span class="home-icon">🏠</span>
+    <!-- aquí luego pones tu ícono de casa -->
+    <span class="menu-title">Menú</span>
+  </div>
+
+  <nav class="menu-content">
+    <ul class="menu-list">
+      <li class="menu-section" *ngFor="let sec of sections">
+        <!-- Cabecera de cada sección -->
+        <div class="section-header" (click)="toggleSection(sec)">
+          <span class="section-icon">{{ sec.icon }}</span>
+          <span class="section-title">{{ sec.title }}</span>
+
+          <!-- chevron: rota cuando está abierto -->
+          <span class="section-chevron" [class.open]="sec.isOpen">▾</span>
+        </div>
+
+        <!-- Items de la sección -->
+        <ul class="section-items" *ngIf="sec.isOpen">
+          <li class="section-item" *ngFor="let item of sec.items">
+            {{ item }}
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
 </aside>

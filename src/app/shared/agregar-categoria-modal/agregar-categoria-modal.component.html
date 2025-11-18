@@ -1,0 +1,27 @@
+<dialog #dlg class="modal">
+  <!-- 👇 añade [formGroup]="form" y usa (ngSubmit) -->
+  <form method="dialog" [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <h3>Agregar categoría</h3>
+
+    <label>Nombre *</label>
+    <input formControlName="nombre" />
+
+    <label>Descripción</label>
+    <input formControlName="descripcion" />
+
+    <label>Tipo</label>
+    <select formControlName="tipo">
+      <option value="">(sin tipo)</option>
+      <option value="EQUIPO">EQUIPO</option>
+      <option value="PERIFERICO">PERIFERICO</option>
+      <option value="INSUMO">INSUMO</option>
+    </select>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="actions">
+      <button type="button" (click)="close()">Cancelar</button>
+      <button type="submit" [disabled]="loading || form.invalid">Guardar</button>
+    </div>
+  </form>
+</dialog>

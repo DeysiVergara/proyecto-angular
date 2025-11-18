@@ -1,10 +1,12 @@
-<div class="container">
-  <app-menu></app-menu>
-
+<div class="layout">
   <main class="content">
-    <h1>Equipo de Cómputo</h1>
-    <div class="grid">
-      <!-- tus tarjetas de CPU, Laptops, etc -->
+    <app-cards-equipos></app-cards-equipos>
+    <div class="add-container">
+      <button class="add-btn" (click)="abrirModal()">+</button>
+      <p>Agregar nuevo dispositivo</p>
     </div>
+
+    <!-- referencia local #modal y escucha el (saved) -->
+    <app-agregar-categoria-modal #modal (saved)="onSaved($event)"></app-agregar-categoria-modal>
   </main>
 </div>

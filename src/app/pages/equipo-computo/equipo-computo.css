@@ -1,0 +1,54 @@
+.layout {
+  display: flex; /*  obliga a que menú y contenido estén lado a lado */
+  min-height: 100vh;
+  background-color: #66bb6a;
+}
+
+.layout > app-menu.sidebar {
+  flex: 0 0 260px; /*  reserva 260px para el menú */
+}
+
+.content {
+  flex: 1; /* el resto del ancho */
+  padding: 24px;
+}
+
+.add-box {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #2e7d32;
+  color: #fff;
+  cursor: pointer;
+}
+
+.add-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+  color: white; /* para texto sobre el fondo verde */
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #357fd4; /* amarillo */
+  color: #000;
+  font-size: 1.5rem; /* tamaño del + */
+  border: none;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.add-btn:hover {
+  background-color: #357fd4;
+  transform: scale(1.1);
+}

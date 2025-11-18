@@ -1,0 +1,36 @@
+<div class="container" style="max-width: 640px; margin: 24px auto">
+  <h2>Agregar categoría</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label>Nombre *</label>
+      <input formControlName="nombre" class="input" />
+      <small *ngIf="form.controls['nombre'].invalid && form.controls['nombre'].touched">
+        Ingresa un nombre.
+      </small>
+    </div>
+
+    <div class="field">
+      <label>Descripción</label>
+      <input formControlName="descripcion" class="input" />
+    </div>
+
+    <div class="field">
+      <label>Tipo</label>
+      <select formControlName="tipo" class="input">
+        <option value="">-- seleccionar --</option>
+        <option value="EQUIPO">EQUIPO</option>
+        <option value="PERIFERICO">PERIFERICO</option>
+        <option value="INSUMO">INSUMO</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 12px; margin-top: 12px">
+      <button type="submit" [disabled]="form.invalid || loading">Guardar</button>
+      <button type="button" (click)="volver()">Cancelar</button>
+    </div>
+
+    <p *ngIf="error" style="color: #b00020; margin-top: 12px">{{ error }}</p>
+    <p *ngIf="ok" style="color: #2e7d32; margin-top: 12px">Guardado ✅</p>
+  </form>
+</div>

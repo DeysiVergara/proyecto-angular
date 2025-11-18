@@ -1,0 +1,12 @@
+<div class="board">
+  <h1 class="board-title">Equipo de Computo</h1>
+
+  <div class="grid">
+    <button class="card" *ngFor="let c of cards" (click)="onClick(c)">
+      <div class="card-head">{{ c.titulo }}</div>
+      <div class="card-media">
+        <img [src]="c.img" [alt]="c.titulo" loading="lazy" />
+      </div>
+    </button>
+  </div>
+</div>

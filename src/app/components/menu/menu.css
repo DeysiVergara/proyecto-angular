@@ -1,34 +1,119 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* contenedor principal del menú */
 .menu {
-  width: 250px;
-  background: #146b3a;
-  color: white;
-  padding: 1rem;
-  overflow-y: auto;
-  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #fff;
+  margin: 100px 0 0 0;
+}
 
-  h2 {
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
-  }
+/* header (Menú + flecha) */
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+}
 
-  ul {
-    list-style: none;
-    padding: 0;
+/* flecha */
+.chev {
+  transition: transform 0.2s ease;
+}
+.chev.up {
+  transform: rotate(180deg);
+}
 
-    li {
-      margin: 0.4rem 0;
-      font-size: 0.9rem;
-      cursor: pointer;
+/* contenido scrolleable (categorías, submenús…) */
+.menu-content {
+  flex: 1;
+  overflow-y: auto; /* 👈 el scroll va AQUÍ, no en .menu ni en app-menu */
+  padding: 0 0.5rem 1rem;
+}
 
-      &:hover {
-        text-decoration: underline;
-      }
-    }
+.menu-main-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
 
-    b {
-      display: block;
-      margin-top: 1rem;
-      font-size: 1rem;
-    }
-  }
+.home-icon {
+  font-size: 2rem; /* cambia por tu icono grande */
+}
+
+.menu-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.menu-content {
+  margin-top: 1rem;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sección */
+.menu-section + .menu-section {
+  margin-top: 1rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0.6rem 0.4rem;
+  border-radius: 4px;
+}
+
+.section-header:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.section-icon {
+  width: 32px;
+  text-align: center;
+  font-size: 1.6rem; /* aquí luego pones tu imagen y ajustas */
+}
+
+.section-title {
+  flex: 1;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* chevron */
+.section-chevron {
+  transition: transform 0.2s ease;
+}
+
+.section-chevron.open {
+  transform: rotate(180deg); /* 🔼 cuando está abierto */
+}
+
+/* Items de cada sección */
+.section-items {
+  /* list-style: none; */
+  padding-left: 3.2rem;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.section-item {
+  padding: 0.25rem 0;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.section-item:hover {
+  text-decoration: underline;
 }
