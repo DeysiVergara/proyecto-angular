@@ -1,0 +1,212 @@
+.insumos-page {
+  padding: 1.5rem 2rem;
+  background: #4caf50;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filters label {
+  color: #ffffff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.filters input {
+  margin-left: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  min-width: 260px;
+}
+
+.btn {
+  padding: 0.38rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #f4f4f4;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+.btn.danger {
+  background: #d32f2f;
+  border-color: #d32f2f;
+  color: #fff;
+}
+
+/* formulario */
+.form-wrapper {
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.insumo-form {
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 1rem;
+  border: 1px solid #e6e6e6;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.field small {
+  display: block;
+  margin-top: 0.35rem;
+  color: #c62828;
+}
+
+.readonly-box {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px dashed #bbb;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* tabla wrapper (igual que equipos) */
+.tabla-wrapper {
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.insumos-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 3px solid #2196f3;
+}
+
+.insumos-table th,
+.insumos-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.insumos-table thead {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+.insumos-table tr:last-child td {
+  border-bottom: none;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 1rem 0;
+  color: #777;
+}
+
+.state {
+  margin-top: 1rem;
+  color: #fff;
+}
+
+.state.error {
+  color: #ffe082;
+}
+
+.top {
+  margin-bottom: 0.75rem;
+}
+
+.btn {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Botón volver estilo suave */
+.top .btn {
+  background: #eaf4ff;
+  border-color: #d0e6ff;
+}
+
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

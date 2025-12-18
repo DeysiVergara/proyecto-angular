@@ -1,0 +1,171 @@
+<div class="insumos-page">
+  <div class="page-header">
+    <h1>Registro de Insumos</h1>
+
+    <div class="filters">
+      <label>
+        Buscar:
+        <input
+          type="text"
+          [(ngModel)]="termino"
+          (input)="aplicarFiltro()"
+          placeholder="ID, nombre, categoría, proveedor, estado..."
+        />
+      </label>
+
+      <button type="button" class="btn" (click)="aplicarFiltro()">Buscar</button>
+      <button type="button" class="btn" (click)="cargarInsumos()">Refrescar</button>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-wrapper">
+    <form class="insumo-form" [formGroup]="form" (ngSubmit)="guardar()">
+      <div class="grid-2">
+        <div class="field readonly">
+          <label>ID</label>
+          <div class="readonly-box">{{ idMostrado }}</div>
+        </div>
+
+        <div class="field readonly">
+          <label>Fecha de actualización (automática)</label>
+          <div class="readonly-box">{{ fechaActualizacionMostrada }}</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Nombre del insumo</label>
+          <input type="text" formControlName="nombre" />
+          <small *ngIf="form.get('nombre')?.touched && form.get('nombre')?.invalid">
+            Campo obligatorio (mín. 2 caracteres)
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Categoría</label>
+          <input type="text" formControlName="categoria" />
+          <small *ngIf="form.get('categoria')?.touched && form.get('categoria')?.invalid">
+            Campo obligatorio
+          </small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Descripción</label>
+        <textarea rows="3" formControlName="descripcion"></textarea>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Cantidad actual</label>
+          <input type="number" formControlName="cantidadActual" min="0" />
+        </div>
+
+        <div class="field">
+          <label>Unidad</label>
+          <input type="text" formControlName="unidad" placeholder="unidades, cajas, litros..." />
+        </div>
+
+        <div class="field">
+          <label>Stock mínimo</label>
+          <input type="number" formControlName="stockMinimo" min="0" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Estado</label>
+          <select formControlName="estado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+            <option value="Agotado">Agotado</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Proveedor (opcional)</label>
+          <select formControlName="proveedorId">
+            <option [ngValue]="null">Sin proveedor</option>
+            <option *ngFor="let p of proveedores" [ngValue]="p.id">
+              {{ p.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Costo unitario (opcional)</label>
+          <input type="number" formControlName="costoUnitario" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Fecha de ingreso</label>
+          <input type="date" formControlName="fechaIngreso" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">
+          {{ editando ? 'Guardar cambios' : 'Guardar' }}
+        </button>
+
+        <button type="button" class="btn" (click)="limpiar()">Limpiar</button>
+
+        <button *ngIf="editando" type="button" class="btn danger" (click)="cancelarEdicion()">
+          Cancelar edición
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tabla-wrapper">
+    <table class="insumos-table" *ngIf="!loading && filtrados.length">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Insumo</th>
+          <th>Categoría</th>
+          <th>Cant.</th>
+          <th>Unidad</th>
+          <th>Stock mín.</th>
+          <th>Estado</th>
+          <th>Proveedor</th>
+          <th>Costo</th>
+          <th>Ingreso</th>
+          <th>Actualización</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let i of filtrados">
+          <td>{{ i.id }}</td>
+          <td>{{ i.nombre }}</td>
+          <td>{{ i.categoria }}</td>
+          <td>{{ i.cantidadActual }}</td>
+          <td>{{ i.unidad }}</td>
+          <td>{{ i.stockMinimo }}</td>
+          <td>{{ i.estado }}</td>
+          <td>{{ i.proveedorNombre || '-' }}</td>
+          <td>{{ i.costoUnitario ?? '-' }}</td>
+          <td>{{ i.fechaIngreso }}</td>
+          <td>{{ i.fechaActualizacion }}</td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="btn" (click)="editar(i)">Modificar</button>
+              <button type="button" class="btn danger" (click)="eliminar(i)">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="empty" *ngIf="!loading && !filtrados.length">No hay insumos registrados.</div>
+  </div>
+
+  <div class="state" *ngIf="loading">Cargando...</div>
+  <div class="state error" *ngIf="error">{{ error }}</div>
+</div>

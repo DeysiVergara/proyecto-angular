@@ -1,0 +1,112 @@
+<div class="page">
+  <h1>Componentes</h1>
+
+  <!-- FORM -->
+  <div class="panel">
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="guardar()">
+      <div class="row two">
+        <label>
+          ID_Kit
+          <select formControlName="kitId">
+            <option [ngValue]="null">Selecciona un kit ya registrado</option>
+            <option *ngFor="let k of kits" [ngValue]="k.id">{{ k.codigo }} - {{ k.nombre }}</option>
+          </select>
+        </label>
+
+        <label>
+          Estado
+          <select formControlName="estado">
+            <option *ngFor="let e of estados" [value]="e">{{ e }}</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row two">
+        <label>
+          Nombre_Componente
+          <input type="text" formControlName="nombreComponente" />
+        </label>
+
+        <label>
+          Cantidad
+          <input type="number" min="1" formControlName="cantidad" />
+        </label>
+      </div>
+
+      <div class="row one">
+        <label>
+          Ubicación
+          <input type="text" formControlName="ubicacion" />
+        </label>
+      </div>
+
+      <div class="row one">
+        <label>
+          Observaciones
+          <textarea rows="3" formControlName="observaciones"></textarea>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" type="submit">
+          {{ editando ? 'Guardar cambios' : 'Agregar' }}
+        </button>
+        <button class="btn-secondary" type="button" (click)="limpiar()">Limpiar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tabla-panel">
+    <div class="tabla-top">
+      <input
+        type="text"
+        placeholder="Buscar por kit, nombre, ubicación, estado..."
+        [(ngModel)]="termino"
+        (input)="aplicarFiltro()"
+        [ngModelOptions]="{ standalone: true }"
+      />
+      <div class="tabla-btns">
+        <button type="button" (click)="aplicarFiltro()">Buscar</button>
+        <button type="button" (click)="refrescar()">Refrescar</button>
+      </div>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table class="equipos-table" *ngIf="filtrados.length; else empty">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Kit</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Estado</th>
+            <th>Ubicación</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of filtrados">
+            <td>{{ c.id }}</td>
+            <td>{{ c.kitCodigo }}</td>
+            <td>{{ c.nombreComponente }}</td>
+            <td>{{ c.cantidad }}</td>
+            <td>{{ c.estado }}</td>
+            <td>{{ c.ubicacion || '-' }}</td>
+            <td class="obs">{{ c.observaciones || '-' }}</td>
+            <td class="acciones">
+              <button type="button" (click)="editar(c)">Modificar</button>
+              <button type="button" (click)="eliminar(c)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #empty>
+        <div class="empty">No hay componentes registrados.</div>
+      </ng-template>
+    </div>
+  </div>
+</div>

@@ -1,26 +1,28 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs';
 
 export interface Categoria {
-  id?: number;
+  id: number;
   nombre: string;
-  descripcion?: string;
-  tipo?: 'EQUIPO' | 'PERIFERICO' | 'INSUMO' | string;
+  descripcion: string | null;
+  tipo: string;
+  imagen: string | null; // la ruta o URL que guardas en la BD
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root',
+})
 export class CategoriasService {
-  private base = `${environment.apiBase}/categorias`;
+  private apiUrl = 'http://localhost:3000/api/categorias'; // ajusta puerto si es diferente
 
   constructor(private http: HttpClient) {}
 
-  crear(data: Categoria): Observable<Categoria> {
-    return this.http.post<Categoria>(this.base, data);
+  getCategorias(): Observable<Categoria[]> {
+    return this.http.get<Categoria[]>(this.apiUrl);
   }
 
-  listar(): Observable<Categoria[]> {
-    return this.http.get<Categoria[]>(this.base);
+  crearCategoria(data: Partial<Categoria>): Observable<Categoria> {
+    return this.http.post<Categoria>(this.apiUrl, data);
   }
 }

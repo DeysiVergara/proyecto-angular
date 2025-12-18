@@ -1,7 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-type Card = { id: number; titulo: string; img: string; color?: string };
+import { Categoria } from '../../../services/categorias.service';
 
 @Component({
   selector: 'app-cards-equipos',
@@ -11,16 +10,16 @@ type Card = { id: number; titulo: string; img: string; color?: string };
   styleUrls: ['./cards-equipos.css'],
 })
 export class CardsEquiposComponent {
-  @Input() cards: Card[] = [
-    { id: 1, titulo: 'CPU', img: 'assets/cpu.png' },
-    { id: 2, titulo: 'Laptops', img: 'assets/laptop.png' },
-    { id: 3, titulo: 'Dispositivos\nMaus y Teclados', img: 'assets/mouse.png' },
-    // { id: 4, titulo: 'Monitores', img: 'assets/equipos/monitor.png' },
-    // { id: 5, titulo: 'Impresoras', img: 'assets/equipos/printer.png' },
-  ];
+  @Input() cards: Categoria[] = [];
 
-  onClick(card: Card) {
-    // aquí navegas o abres modal, según tu flujo
-    console.log('click:', card);
+  @Output() cardClicked = new EventEmitter<Categoria>();
+  @Output() addClicked = new EventEmitter<void>();
+
+  onClick(card: Categoria) {
+    this.cardClicked.emit(card);
+  }
+
+  onAdd() {
+    this.addClicked.emit();
   }
 }

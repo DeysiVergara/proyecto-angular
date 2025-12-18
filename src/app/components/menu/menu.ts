@@ -1,17 +1,23 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+interface MenuItem {
+  label: string;
+  route: string;
+}
 
 interface MenuSection {
   title: string;
-  icon: string; // aquí luego pones tu icono real
+  icon: string;
   isOpen: boolean;
-  items: string[];
+  items: MenuItem[];
 }
 
 @Component({
   selector: 'app-menu',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './menu.html',
   styleUrls: ['./menu.css'],
 })
@@ -19,36 +25,30 @@ export class MenuComponent {
   sections: MenuSection[] = [
     {
       title: 'INVENTARIO',
-      icon: '📦', // 👉 reemplaza por tu icono
+      icon: '📦',
       isOpen: true,
-      items: [
-        'Equipos de cómputo',
-        'Dispositivos y periféricos',
-        'Materiales y equipamiento',
-        'Herramientas',
-      ],
+      items: [{ label: 'Equipos de cómputo', route: '/equipos' }],
     },
     {
       title: 'MANTENIMIENTO',
       icon: '🛠️',
       isOpen: false,
-      items: ['Cronograma', 'Historial', 'Checklist'],
+      items: [],
     },
     {
       title: 'OPERACIONES',
       icon: '🏭',
       isOpen: false,
-      items: ['Control de préstamos', 'Gestión de incidentes', 'Programas instalados'],
+      items: [],
     },
     {
       title: 'INSUMOS',
       icon: '🧴',
       isOpen: false,
       items: [
-        'Inventario de consumibles',
-        'Control de existencias',
-        'Solicitudes de compra',
-        'Proveedores',
+        { label: 'Insumos', route: '/insumos/registro-insumos' },
+        { label: 'Solicitud de compra', route: '/insumos/solicitud-compra' },
+        { label: 'Proveedores', route: '/proveedores' },
       ],
     },
     {
@@ -56,28 +56,25 @@ export class MenuComponent {
       icon: '🤖',
       isOpen: false,
       items: [
-        'Kit de robótica',
-        'Componentes y partes',
-        'Proyectos en curso',
-        'Documentación técnica',
+        { label: 'Kit de robótica', route: '/kit-robotica' },
+        { label: 'Componentes y partes', route: '/componentes-partes' },
+        { label: 'Proyecto en curso', route: '/proyecto-curso' },
       ],
     },
     {
       title: 'REPORTES',
       icon: '📊',
       isOpen: false,
-      items: ['Dashboard general', 'Estadísticas', 'Alertas y vencimientos'],
+      items: [
+        { label: 'Reportes Equipos', route: '/equipos-tabla' },
+        { label: 'Reportes Solicitudes', route: '/insumos/solicitudes-tabla' },
+      ],
     },
     {
       title: 'CONFIGURACIÓN',
       icon: '⚙️',
       isOpen: false,
-      items: [
-        'Usuarios y permisos',
-        'Categorías y clasificaciones',
-        'Backup del sistema',
-        'Personalización',
-      ],
+      items: [],
     },
   ];
 

@@ -1,12 +1,26 @@
 <div class="layout">
   <main class="content">
-    <app-cards-equipos></app-cards-equipos>
-    <div class="add-container">
-      <button class="add-btn" (click)="abrirModal()">+</button>
-      <p>Agregar nuevo dispositivo</p>
-    </div>
+    <section class="board" *ngIf="!selectedCard">
+      <h1 class="board-title">Equipo de Computo</h1>
 
-    <!-- referencia local #modal y escucha el (saved) -->
-    <app-agregar-categoria-modal #modal (saved)="onSaved($event)"></app-agregar-categoria-modal>
+      <app-cards-equipos
+        [cards]="categorias"
+        (cardClicked)="onCardClick($event)"
+        (addClicked)="abrirModalCategoria()"
+      ></app-cards-equipos>
+    </section>
+
+    <app-registro-equipo
+      *ngIf="selectedCard"
+      [titulo]="selectedCard.nombre"
+      [tipo]="selectedCard.tipo"
+      [imagenUrl]="selectedCard.imagen ?? ''"
+      (cerrar)="cerrarRegistro()"
+    ></app-registro-equipo>
+
+    <app-agregar-categoria-modal
+      #categoriaModal
+      (saved)="onCategoriaSaved($event)"
+    ></app-agregar-categoria-modal>
   </main>
 </div>

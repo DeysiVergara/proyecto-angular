@@ -2,29 +2,28 @@
   <!-- Cabecera del menú -->
   <div class="menu-main-header">
     <span class="home-icon">🏠</span>
-    <!-- aquí luego pones tu ícono de casa -->
     <span class="menu-title">Menú</span>
   </div>
 
-  <nav class="menu-content">
-    <ul class="menu-list">
+  <div class="menu-content">
+    <ul class="menu-sections">
       <li class="menu-section" *ngFor="let sec of sections">
-        <!-- Cabecera de cada sección -->
+        <!-- Encabezado de la sección -->
         <div class="section-header" (click)="toggleSection(sec)">
           <span class="section-icon">{{ sec.icon }}</span>
           <span class="section-title">{{ sec.title }}</span>
-
-          <!-- chevron: rota cuando está abierto -->
           <span class="section-chevron" [class.open]="sec.isOpen">▾</span>
         </div>
 
         <!-- Items de la sección -->
-        <ul class="section-items" *ngIf="sec.isOpen">
-          <li class="section-item" *ngFor="let item of sec.items">
-            {{ item }}
+        <ul *ngIf="sec.isOpen" class="menu-items">
+          <li *ngFor="let item of sec.items">
+            <a [routerLink]="item.route" routerLinkActive="active">
+              {{ item.label }}
+            </a>
           </li>
         </ul>
       </li>
     </ul>
-  </nav>
+  </div>
 </aside>

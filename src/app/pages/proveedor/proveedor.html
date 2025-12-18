@@ -1,0 +1,150 @@
+<div class="proveedores-page">
+  <div class="page-header">
+    <h1>Proveedores</h1>
+
+    <div class="filters">
+      <label>
+        Buscar:
+        <input
+          type="text"
+          [(ngModel)]="termino"
+          (input)="aplicarFiltro()"
+          placeholder="Empresa, RUC, rubro..."
+        />
+      </label>
+
+      <button type="button" class="btn" (click)="cargar()">Refrescar</button>
+    </div>
+  </div>
+
+  <div class="card form-card">
+    <h2 class="form-title">
+      {{ editando ? 'Editar proveedor' : 'Registrar proveedor' }}
+    </h2>
+
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="form-grid">
+      <div class="field">
+        <label>Nombre del proveedor o empresa</label>
+        <input formControlName="nombreEmpresa" type="text" />
+        <small
+          class="err"
+          *ngIf="form.get('nombreEmpresa')?.touched && form.get('nombreEmpresa')?.invalid"
+        >
+          Requerido (mín 2)
+        </small>
+      </div>
+
+      <div class="field">
+        <label>RUC</label>
+        <input formControlName="ruc" type="text" />
+        <small class="err" *ngIf="form.get('ruc')?.touched && form.get('ruc')?.invalid">
+          Requerido
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Rubro</label>
+        <input
+          formControlName="rubro"
+          type="text"
+          placeholder="Limpieza, mantenimiento, tecnología..."
+        />
+      </div>
+
+      <div class="field">
+        <label>Teléfono</label>
+        <input formControlName="telefono" type="text" />
+      </div>
+
+      <div class="field">
+        <label>Correo electrónico</label>
+        <input formControlName="correo" type="email" />
+        <small class="err" *ngIf="form.get('correo')?.touched && form.get('correo')?.invalid">
+          Email inválido
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Dirección</label>
+        <input formControlName="direccion" type="text" />
+      </div>
+
+      <div class="field">
+        <label>Persona de contacto</label>
+        <input formControlName="contacto" type="text" />
+      </div>
+
+      <div class="field full">
+        <label>Productos o insumos que provee</label>
+        <textarea formControlName="productos" rows="2"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Frecuencia de compra</label>
+        <input
+          formControlName="frecuenciaCompra"
+          type="text"
+          placeholder="Mensual, semanal, etc."
+        />
+      </div>
+
+      <div class="field full">
+        <label>Comentarios u observaciones</label>
+        <textarea formControlName="comentarios" rows="2"></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" type="submit">
+          {{ editando ? 'Guardar cambios' : 'Guardar' }}
+        </button>
+
+        <button class="btn" type="button" (click)="limpiar()" *ngIf="!editando">Limpiar</button>
+
+        <button class="btn warn" type="button" (click)="cancelarEdicion()" *ngIf="editando">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card table-card">
+    <div class="tabla-wrapper">
+      <table class="equipos-table" *ngIf="filtrados.length; else empty">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Empresa</th>
+            <th>RUC</th>
+            <th>Rubro</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let p of filtrados">
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombreEmpresa }}</td>
+            <td>{{ p.ruc }}</td>
+            <td>{{ p.rubro || '-' }}</td>
+            <td>{{ p.telefono || '-' }}</td>
+            <td>{{ p.correo || '-' }}</td>
+            <td class="acciones">
+              <button class="btn small" type="button" (click)="editar(p)">Modificar</button>
+              <button class="btn small danger" type="button" (click)="eliminar(p)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #empty>
+        <div class="empty">
+          {{ loading ? 'Cargando...' : 'No hay proveedores registrados.' }}
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="state error" *ngIf="error">{{ error }}</div>
+  </div>
+</div>

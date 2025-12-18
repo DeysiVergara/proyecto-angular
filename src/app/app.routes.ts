@@ -31,7 +31,52 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/equipo-computo/equipo-computo').then((m) => m.EquipoComputoComponent),
       },
+      {
+        path: 'equipos-tabla',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./pages/equipo-tabla/equipo-tabla').then(
+            (m) => m.EquiposTablaComponent // 👈 OJO: nada de Component2
+          ),
+      },
       // agrega aquí más páginas hijas (dashboard, reportes, etc.)
+      {
+        path: 'insumos/solicitud-compra',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./pages/solicitud-compra/solicitud-compra').then(
+            (m) => m.SolicitudCompraComponent
+          ),
+      },
+      {
+        path: 'insumos/solicitudes-tabla',
+        loadComponent: () =>
+          import('./pages/solicitud-tabla/solicitud-tabla').then((m) => m.SolicitudTablaComponent),
+      },
+      {
+        path: 'insumos/registro-insumos',
+        loadComponent: () =>
+          import('./pages/registro-insumos/registro-insumos').then((m) => m.InsumosComponent),
+      },
+      {
+        path: 'proveedores',
+        loadComponent: () =>
+          import('./pages/proveedor/proveedor').then((m) => m.ProveedoresComponent),
+      },
+      {
+        path: 'kit-robotica',
+        loadComponent: () => import('./pages/kit-robotica/kit-robotica').then((m) => m.KitRobotica),
+      },
+      {
+        path: 'componentes-partes',
+        loadComponent: () =>
+          import('./pages/componentes-partes/componentes-partes').then((m) => m.ComponentesPartes),
+      },
+      {
+        path: 'proyecto-curso',
+        loadComponent: () =>
+          import('./pages/proyecto-curso/proyecto-curso').then((m) => m.ProyectoCurso),
+      },
     ],
   },
 

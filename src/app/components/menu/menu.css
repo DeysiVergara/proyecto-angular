@@ -9,33 +9,12 @@
   flex-direction: column;
   height: 100%;
   color: #fff;
-  margin: 100px 0 0 0;
+  /* quita el gran margen si no lo necesitas */
+  margin: 0;
+  padding: 1.5rem 1rem;
 }
 
-/* header (Menú + flecha) */
-.menu-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.8rem 1rem;
-  font-weight: 600;
-}
-
-/* flecha */
-.chev {
-  transition: transform 0.2s ease;
-}
-.chev.up {
-  transform: rotate(180deg);
-}
-
-/* contenido scrolleable (categorías, submenús…) */
-.menu-content {
-  flex: 1;
-  overflow-y: auto; /* 👈 el scroll va AQUÍ, no en .menu ni en app-menu */
-  padding: 0 0.5rem 1rem;
-}
-
+/* cabecera “Menú” con casita */
 .menu-main-header {
   display: flex;
   align-items: center;
@@ -44,7 +23,7 @@
 }
 
 .home-icon {
-  font-size: 2rem; /* cambia por tu icono grande */
+  font-size: 2rem;
 }
 
 .menu-title {
@@ -52,38 +31,43 @@
   font-weight: 600;
 }
 
+/* contenido scrolleable (categorías, submenús…) */
 .menu-content {
-  margin-top: 1rem;
+  flex: 1;
+  overflow-y: auto;
 }
 
-.menu-list {
+/* 🔹 LISTAS: sin puntitos, sin márgenes extras */
+.menu-sections,
+.menu-items {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/* Sección */
+/* cada bloque de sección */
 .menu-section + .menu-section {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
+/* header de sección (INVENTARIO, REPORTES, etc.) */
 .section-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   cursor: pointer;
-  padding: 0.6rem 0.4rem;
+  padding: 0.5rem 0.4rem;
   border-radius: 4px;
 }
 
 .section-header:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .section-icon {
-  width: 32px;
+  width: 28px;
   text-align: center;
-  font-size: 1.6rem; /* aquí luego pones tu imagen y ajustas */
+  font-size: 1.4rem;
 }
 
 .section-title {
@@ -98,22 +82,24 @@
 }
 
 .section-chevron.open {
-  transform: rotate(180deg); /* 🔼 cuando está abierto */
+  transform: rotate(180deg);
 }
 
-/* Items de cada sección */
-.section-items {
-  /* list-style: none; */
-  padding-left: 3.2rem;
-  margin: 0.2rem 0 0.6rem;
+/* 🔹 SUB-ITEMS (links dentro de cada sección) */
+.menu-items li a {
+  display: block;
+  padding: 0.25rem 0.4rem 0.25rem 2.2rem; /* sangría hacia la derecha */
+  font-size: 0.98rem;
+  color: #fff;
+  text-decoration: none;
 }
 
-.section-item {
-  padding: 0.25rem 0;
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.section-item:hover {
+.menu-items li a:hover {
   text-decoration: underline;
+}
+
+/* link activo (ruta actual) */
+.menu-items li a.active {
+  font-weight: 600;
+  color: #ffe082; /* resalta un poco */
 }

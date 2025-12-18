@@ -35,7 +35,7 @@ export class AgregarCategoriaComponent {
     }
     this.loading = true;
 
-    this.categoriasSvc.crear(this.form.value as any).subscribe({
+    this.categoriasSvc.crearCategoria(this.form.value as any).subscribe({
       next: () => {
         this.loading = false;
         this.ok = true;

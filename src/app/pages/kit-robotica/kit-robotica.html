@@ -1,0 +1,112 @@
+<div class="kits-page">
+  <div class="page-header">
+    <h1>Kit de Robótica</h1>
+  </div>
+
+  <!-- FORM -->
+  <div class="panel">
+    <form class="form" [formGroup]="form" (ngSubmit)="guardar()">
+      <div class="grid">
+        <label>
+          Nombre_Kit
+          <input type="text" formControlName="nombreKit" />
+        </label>
+
+        <label>
+          Código_Kit
+          <input type="text" formControlName="codigoKit" />
+        </label>
+
+        <label>
+          Fecha_Registro
+          <input type="date" formControlName="fechaRegistro" />
+        </label>
+
+        <label>
+          Estado
+          <select formControlName="estado">
+            <option value="Operativa">Operativa</option>
+            <option value="Incompleto">Incompleto</option>
+          </select>
+        </label>
+
+        <label class="span-2">
+          Responsable
+          <input type="text" formControlName="responsable" />
+        </label>
+
+        <label class="span-2">
+          Observaciones
+          <textarea rows="3" formControlName="observaciones"></textarea>
+        </label>
+      </div>
+
+      <div class="acciones">
+        <button class="btn-primary" type="submit">
+          {{ editando ? 'Guardar cambios' : 'Agregar' }}
+        </button>
+
+        <button *ngIf="editando" class="btn-secondary" type="button" (click)="cancelarEdicion()">
+          Cancelar
+        </button>
+
+        <button class="btn-secondary" type="button" (click)="limpiar()">Limpiar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tabla-wrapper">
+    <div class="tabla-top">
+      <input
+        class="buscar"
+        type="text"
+        placeholder="Buscar por código, nombre, responsable, estado..."
+        [(ngModel)]="termino"
+        (input)="aplicarFiltro()"
+      />
+      <div class="tabla-btns">
+        <button type="button" (click)="aplicarFiltro()">Buscar</button>
+        <button type="button" (click)="cargar()">Refrescar</button>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="state">Cargando...</div>
+    <div *ngIf="error" class="state error">{{ error }}</div>
+
+    <table class="equipos-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Fecha Registro</th>
+          <th>Estado</th>
+          <th>Responsable</th>
+          <th>Observaciones</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let k of filtrados">
+          <td>{{ k.id }}</td>
+          <td>{{ k.codigoKit }}</td>
+          <td>{{ k.nombreKit }}</td>
+          <td>{{ k.fechaRegistro | date : 'yyyy-MM-dd' }}</td>
+          <td>{{ k.estado }}</td>
+          <td>{{ k.responsable }}</td>
+          <td class="obs">{{ k.observaciones || '-' }}</td>
+          <td class="acciones">
+            <button type="button" (click)="editarFila(k)">Modificar</button>
+            <button type="button" (click)="eliminarFila(k)">Eliminar</button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filtrados.length === 0">
+          <td colspan="8" class="empty">No hay kits registrados todavía.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

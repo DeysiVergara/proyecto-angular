@@ -1,0 +1,97 @@
+<div class="page">
+  <div class="page-inner">
+    <!-- TODO tu contenido actual -->
+    <h1>Solicitud de Compra</h1>
+    <form [formGroup]="form" class="form" (ngSubmit)="guardar()">
+      <div class="grid">
+        <div class="field">
+          <label>Nombre del insumo</label>
+          <input formControlName="nombreInsumo" type="text" />
+          <small *ngIf="form.get('nombreInsumo')?.touched && form.get('nombreInsumo')?.invalid">
+            Requerido (mínimo 2 caracteres)
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Cantidad solicitada</label>
+          <input formControlName="cantidad" type="number" min="1" />
+          <small *ngIf="form.get('cantidad')?.touched && form.get('cantidad')?.invalid">
+            Debe ser mayor o igual a 1
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Tipo de insumo</label>
+          <select formControlName="tipoInsumo">
+            <option value="" disabled>Selecciona...</option>
+            <option value="Consumible">Consumible</option>
+            <option value="Herramienta">Herramienta</option>
+            <option value="Equipo">Equipo</option>
+            <option value="Repuesto">Repuesto</option>
+          </select>
+          <small *ngIf="form.get('tipoInsumo')?.touched && form.get('tipoInsumo')?.invalid">
+            Requerido
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Fecha de solicitud</label>
+          <input formControlName="fechaSolicitud" type="date" />
+          <small *ngIf="form.get('fechaSolicitud')?.touched && form.get('fechaSolicitud')?.invalid">
+            Requerido
+          </small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Motivo de la solicitud</label>
+        <textarea formControlName="motivo" rows="3"></textarea>
+        <small *ngIf="form.get('motivo')?.touched && form.get('motivo')?.invalid">
+          Requerido (mínimo 5 caracteres)
+        </small>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Prioridad</label>
+          <select formControlName="prioridad">
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Solicitado por</label>
+          <input formControlName="solicitadoPor" type="text" />
+          <small *ngIf="form.get('solicitadoPor')?.touched && form.get('solicitadoPor')?.invalid">
+            Requerido
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Estado</label>
+          <select formControlName="estado">
+            <option value="Pendiente">Pendiente</option>
+            <option value="Aprobado">Aprobado</option>
+            <option value="Rechazado">Rechazado</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Fecha de aprobación</label>
+          <input formControlName="fechaAprobacion" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Observaciones del área encargada</label>
+        <textarea formControlName="observaciones" rows="3"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="submit">Guardar</button>
+        <button class="btn" type="button" (click)="limpiar()">Limpiar</button>
+      </div>
+    </form>
+  </div>
+</div>

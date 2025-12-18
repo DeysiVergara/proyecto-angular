@@ -1,0 +1,85 @@
+.equipos-page {
+  padding: 1.5rem 2rem;
+  background: #4caf50; /* verde de fondo */
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.filters label {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.filters select,
+.filters input {
+  margin-left: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  min-width: 180px;
+}
+
+.tabla-wrapper {
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.equipos-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 3px solid #2196f3; /* borde azul tipo ejemplo */
+}
+
+.equipos-table th,
+.equipos-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.equipos-table thead {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+.equipos-table tr:last-child td {
+  border-bottom: none;
+}
+
+.empty {
+  text-align: center;
+  padding: 1rem 0;
+  color: #777;
+}
+
+.state {
+  margin-top: 1rem;
+  color: #fff;
+}
+
+.state.error {
+  color: #ffe082;
+}

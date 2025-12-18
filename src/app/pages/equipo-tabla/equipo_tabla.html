@@ -1,0 +1,56 @@
+<div class="equipos-page">
+  <header class="page-header">
+    <h1>Equipos de Computo</h1>
+
+    <div class="filters">
+      <label>
+        Tipo de equipo:
+        <select [(ngModel)]="tipoFiltro" (change)="aplicarFiltros()">
+          <option value="todos">Todos</option>
+          <option *ngFor="let t of tipos" [value]="t">{{ t }}</option>
+        </select>
+      </label>
+
+      <label>
+        Buscar:
+        <input
+          type="text"
+          [(ngModel)]="termino"
+          (input)="aplicarFiltros()"
+          placeholder="ID, procesador, estado..."
+        />
+      </label>
+    </div>
+  </header>
+
+  <section class="tabla-wrapper" *ngIf="!loading && !error">
+    <table class="equipos-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Nombre</th>
+          <th>Marca</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let e of filtrados">
+          <td>{{ e.id }}</td>
+          <td>{{ e.tipo }}</td>
+          <td>{{ e.nombre }}</td>
+          <td>{{ e.marca }}</td>
+          <td>{{ e.estado }}</td>
+        </tr>
+
+        <tr *ngIf="filtrados.length === 0">
+          <td colspan="9" class="empty">No hay equipos que coincidan con el filtro.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="state" *ngIf="loading">Cargando equipos...</div>
+  <div class="state error" *ngIf="error">{{ error }}</div>
+</div>

@@ -1,0 +1,109 @@
+<!-- tarjeta verde -->
+<div (click)="$event.stopPropagation()">
+  <h2>{{ titulo }}</h2>
+
+  <div class="contenido">
+    <!-- Columna izquierda: formulario -->
+    <form [formGroup]="form" class="form-col">
+      <label>
+        Código:
+        <input type="text" formControlName="codigo" />
+      </label>
+
+      <!-- tipo solo lectura, viene del padre -->
+      <label>
+        Tipo de equipo:
+        <input type="text" formControlName="tipo" readonly />
+      </label>
+
+      <label>
+        Procesador:
+        <input type="text" formControlName="procesador" />
+      </label>
+
+      <label>
+        Memoria RAM:
+        <input type="text" formControlName="ram" />
+      </label>
+
+      <label>
+        Disco Duro:
+        <input type="text" formControlName="disco" />
+      </label>
+
+      <label>
+        Modelo:
+        <input type="text" formControlName="modelo" />
+      </label>
+
+      <label>
+        Situación:
+        <input type="text" formControlName="situacion" />
+      </label>
+
+      <label>
+        Fecha de Registro:
+        <input type="date" formControlName="fechaRegistro" />
+      </label>
+
+      <label>
+        Fecha de Mantenimiento:
+        <input type="date" formControlName="fechaMantenimiento" />
+      </label>
+    </form>
+
+    <!-- Columna derecha: imagen + botones -->
+    <div class="foto-col">
+      <div class="foto-box">
+        <span>Agregar Foto</span>
+        <img [src]="imagenUrl" alt="Equipo" />
+      </div>
+
+      <div class="botones-inferiores">
+        <button type="button" class="btn primary" (click)="guardar()">Agregar</button>
+        <button type="button" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- fila de acciones de abajo (placeholders por ahora) -->
+  <div class="acciones-bottom">
+    <button type="button">Buscar {{ tipo | titlecase }}</button>
+    <button type="button">Modificar</button>
+    <button type="button">Descargar Datos</button>
+    <button type="button">Eliminar</button>
+  </div>
+
+  <section class="tabla-wrapper" *ngIf="filtrados.length > 0">
+    <table class="equipos-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Nombre</th>
+          <th>Marca</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let e of filtrados">
+          <td>{{ e.id }}</td>
+          <td>{{ e.tipo }}</td>
+          <td>{{ e.nombre }}</td>
+          <td>{{ e.marca }}</td>
+          <td>{{ e.estado }}</td>
+          <td class="acciones">
+            <button type="button" (click)="editarEquipo(e)">Modificar</button>
+            <button type="button" (click)="eliminarEquipo(e)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="tabla-wrapper" *ngIf="filtrados.length === 0">
+    <p class="empty">No hay equipos registrados todavía.</p>
+  </section>
+</div>

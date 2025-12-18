@@ -1,0 +1,220 @@
+<div class="registro-wrapper">
+  <div class="btn-volver" (click)="cancelar()">
+    <svg class="icon-back" viewBox="0 0 24 24">
+      <path
+        d="M15 18l-6-6 6-6"
+        stroke="currentColor"
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+      />
+    </svg>
+    Volver a equipos
+  </div>
+
+  <h2>{{ titulo }}</h2>
+
+  <div class="contenido">
+    <!-- Columna izquierda: formulario -->
+    <form [formGroup]="form" class="form-col">
+      <!-- 🟩 COMUNES PARA TODOS -->
+      <label>
+        Código:
+        <input type="text" formControlName="codigo" readonly />
+      </label>
+
+      <label>
+        Marca:
+        <input type="text" formControlName="marca" />
+      </label>
+
+      <label>
+        Modelo:
+        <input type="text" formControlName="modelo" />
+      </label>
+
+      <label>
+        Estado:
+        <input type="text" formControlName="estado" />
+        <!-- o un <select> si quieres -->
+      </label>
+
+      <label>
+        Fecha de Registro:
+        <input type="date" formControlName="fechaRegistro" />
+      </label>
+
+      <!-- 🟦 LAPTOP & CPU: hardware general -->
+      <ng-container *ngIf="esLaptop || esCpu">
+        <label>
+          Procesador:
+          <input type="text" formControlName="procesador" />
+        </label>
+
+        <label>
+          Memoria RAM:
+          <input type="text" formControlName="ram" />
+        </label>
+
+        <label>
+          Disco Duro:
+          <input type="text" formControlName="disco" />
+        </label>
+
+        <label>
+          Situación:
+          <input type="text" formControlName="situacion" />
+        </label>
+
+        <label>
+          Fecha de Mantenimiento:
+          <input type="date" formControlName="fechaMantenimiento" />
+        </label>
+      </ng-container>
+
+      <!-- 🟥 SOLO CPU -->
+      <ng-container *ngIf="esCpu">
+        <h4>Componentes CPU</h4>
+
+        <label>
+          Placa:
+          <input type="text" formControlName="placa" />
+        </label>
+
+        <label>
+          Fuente de Poder:
+          <input type="text" formControlName="fuentePoder" />
+        </label>
+      </ng-container>
+
+      <!-- 🟧 IMPRESORAS (solo fecha de mantenimiento extra) -->
+      <ng-container *ngIf="esImpresora">
+        <h4>Mantenimiento</h4>
+        <label>
+          Fecha de Mantenimiento:
+          <input type="date" formControlName="fechaMantenimiento" />
+        </label>
+      </ng-container>
+
+      <!-- 🟨 MONITORES -->
+      <ng-container *ngIf="esMonitor">
+        <h4>Monitor</h4>
+
+        <label>
+          Tamaño de Pantalla:
+          <input type="text" formControlName="tamanoPantalla" />
+        </label>
+
+        <label>
+          Resolución Máxima:
+          <input type="text" formControlName="resolucionMaxima" />
+        </label>
+
+        <label>
+          Fecha de Mantenimiento:
+          <input type="date" formControlName="fechaMantenimiento" />
+        </label>
+      </ng-container>
+
+      <!-- 🟪 CABLES -->
+      <ng-container *ngIf="esCable">
+        <h4>Cables</h4>
+
+        <label>
+          CP:
+          <select formControlName="cp">
+            <option value="">Seleccionar</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+
+        <label>
+          VGA:
+          <select formControlName="vga">
+            <option value="">Seleccionar</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      </ng-container>
+
+      <!-- 🟩 ESTABILIZADORES -->
+      <ng-container *ngIf="esEstabilizador">
+        <h4>Estabilizador</h4>
+
+        <label>
+          Cantidad de Salida:
+          <input type="number" formControlName="cantidadSalida" />
+        </label>
+
+        <label>
+          Voltaje Nominal:
+          <input type="text" formControlName="voltajeNominal" />
+        </label>
+      </ng-container>
+    </form>
+
+    <div class="foto-col">
+      <div class="foto-box">
+        <span>Agregar Foto</span>
+        <img [src]="imagenUrl" alt="Equipo" />
+      </div>
+
+      <div class="botones-inferiores">
+        <button type="button" (click)="guardar()">
+          {{ editando ? 'Guardar cambios' : 'Agregar' }}
+        </button>
+
+        <button *ngIf="editando" type="button" (click)="cancelarEdicion()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- fila de acciones de abajo (puedes conectar después) -->
+  <div class="acciones-bottom">
+    <input
+      type="text"
+      class="busqueda"
+      [(ngModel)]="termino"
+      (input)="aplicarFiltros()"
+      placeholder="Buscar por código, marca..."
+    />
+
+    <button type="button" (click)="descargarCSV()">Descargar Datos</button>
+  </div>
+
+  <!-- TABLA -->
+  <section class="tabla-wrapper" *ngIf="filtrados.length > 0">
+    <table class="equipos-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Nombre</th>
+          <th>Marca</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let e of filtrados">
+          <td>{{ e.id }}</td>
+          <td>{{ e.tipo }}</td>
+          <td>{{ e.nombre }}</td>
+          <td>{{ e.marca }}</td>
+          <td>{{ e.estado }}</td>
+          <td class="acciones">
+            <button type="button" (click)="editarEquipo(e)">Modificar</button>
+            <button type="button" (click)="eliminarEquipo(e)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="tabla-wrapper" *ngIf="filtrados.length === 0">
+    <p class="empty">No hay equipos registrados todavía.</p>
+  </section>
+</div>
